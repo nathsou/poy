@@ -138,9 +138,11 @@ export const TypeVar = {
     }),
   linkTo: (self: { ref: TypeVar }, type: Type, subst?: Subst): void => {
     if (self.ref.variant === 'Unbound') {
-      if (
-        !(type.variant === 'Var' && type.ref.variant === 'Unbound' && type.ref.id === self.ref.id)
-      ) {
+      if (!(
+        type.variant === 'Var' &&
+        type.ref.variant === 'Unbound' &&
+        type.ref.id === self.ref.id
+      )) {
         const deref = unlink(type);
 
         if (subst != null) {

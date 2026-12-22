@@ -80,10 +80,11 @@ export const Expr = {
   Literal: (literal: Literal): Expr => ({ variant: 'Literal', literal }) as const,
   isMutable: (expr: Expr, env: TypeEnv): boolean =>
     match(expr, {
-      Variable: ({ name }) => env.variables.lookup(name).match({
-        Some: ({ mut, isMutExtension }) => mut ?? isMutExtension ?? false,
-        None: () => panic(`Variable '${name}' not found`),
-      }),
+      Variable: ({ name }) =>
+        env.variables.lookup(name).match({
+          Some: ({ mut, isMutExtension }) => mut ?? isMutExtension ?? false,
+          None: () => panic(`Variable '${name}' not found`),
+        }),
       FieldAccess: ({ lhs, field }) => {
         if (!Expr.isMutable(lhs, env)) return false;
         if (lhs.ty === undefined) return false;

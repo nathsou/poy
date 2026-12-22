@@ -121,3 +121,5 @@ Records might require specific unification rules to support fields in different 
 Person = { name: Str, age: Num, city: Str } <=> Record<[("name", Str), ("age", Num), ("city", Str)]>
 
 ```
+
+```

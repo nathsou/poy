@@ -6,7 +6,12 @@ import { Pattern } from '../ast/sweet/pattern';
 import { Stmt } from '../ast/sweet/stmt';
 import { Type, TypeVar } from '../infer/type';
 import { Maybe, None, Some } from '../misc/maybe';
-import { BacktickConsts, countCharacterOccurrences, isLowerCase, isUpperCase } from '../misc/strings';
+import {
+  BacktickConsts,
+  countCharacterOccurrences,
+  isLowerCase,
+  isUpperCase,
+} from '../misc/strings';
 import { array, assert, block, last, panic } from '../misc/utils';
 import { AssignmentOp, BinaryOp, Keyword, Literal, Symbol, Token, UnaryOp } from './token';
 
@@ -105,7 +110,7 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
 
   // sepBy(rule, sep) -> (<rule> (sep <rule>)*)?
   function sepBy<T>(rule: () => T, separator: Token, closingToken = Token.Symbol(')')): T[] {
-    let terms: T[] = [];
+    const terms: T[] = [];
 
     do {
       if (check(closingToken)) {
@@ -572,7 +577,7 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
         let matched = false;
 
         switch (token.variant) {
-          case 'Identifier':
+          case 'Identifier': {
             next();
             const params = typeParamsInst();
             lhs = Expr.FieldAccess({
@@ -584,6 +589,7 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
             });
             matched = true;
             break;
+          }
           case 'Literal':
             if (token.value.variant === 'Num') {
               next();
@@ -700,10 +706,8 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
   function path(prefix: string): string[] {
     const parts: string[] = [prefix];
 
-    let token = peek();
-
     while (matches(Token.Symbol('.'))) {
-      token = peek();
+      const token = peek();
 
       if (token.variant === 'Identifier') {
         next();
@@ -798,8 +802,6 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
             if (matches(Token.Symbol('('))) {
               args = commas(pattern);
               consume(Token.Symbol(')'));
-            } else {
-              args = [];
             }
 
             return Pattern.Variant({
@@ -835,8 +837,6 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
             if (matches(Token.Symbol('('))) {
               args = commas(pattern);
               consume(Token.Symbol(')'));
-            } else {
-              args = [];
             }
 
             return Pattern.Variant({
@@ -908,8 +908,8 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
             if (matches(Token.Keyword('fun'))) {
               return funStmt({ ...modifiers, mut: true });
             }
-            // fallthrough
-          case 'let':
+          // fallthrough
+          case 'let': {
             const isMutable = keyword === 'mut';
             if (!isMutable) {
               next();
@@ -928,6 +928,7 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
             }
 
             return letStmt({ ...modifiers, mut: isMutable });
+          }
           case 'fun':
             next();
             return funStmt(modifiers);
@@ -1066,16 +1067,18 @@ export const parse = (tokens: Token[], source: string, moduleName: string) => {
       const value = expr();
       consumeIfPresent(Token.Symbol(';'));
 
-      return Stmt.Expr(Expr.Call({
-        fun: Expr.FieldAccess({
-          lhs: lhs.fun.lhs,
-          field: BacktickConsts.ELEMENT_ASSIGN,
-          typeParams: [],
-          isCalled: true,
-          isNative: false,
+      return Stmt.Expr(
+        Expr.Call({
+          fun: Expr.FieldAccess({
+            lhs: lhs.fun.lhs,
+            field: BacktickConsts.ELEMENT_ASSIGN,
+            typeParams: [],
+            isCalled: true,
+            isNative: false,
+          }),
+          args: [lhs.args[0], value],
         }),
-        args: [lhs.args[0], value],
-      }));
+      );
     }
 
     const token = peek();

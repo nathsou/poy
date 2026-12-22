@@ -85,17 +85,7 @@ export const Literal = {
 
 export type UnaryOp = '+' | '-' | '!' | '?';
 export type AssignmentOp =
-  | '='
-  | '+='
-  | '-='
-  | '*='
-  | '/='
-  | 'mod='
-  | '**='
-  | 'or='
-  | 'and='
-  | '&='
-  | '|=';
+  '=' | '+=' | '-=' | '*=' | '/=' | 'mod=' | '**=' | 'or=' | 'and=' | '&=' | '|=';
 
 export type BinaryOp =
   | '+'
@@ -117,22 +107,7 @@ export type BinaryOp =
   | '++';
 
 export type Punctuation =
-  | '('
-  | ')'
-  | '{'
-  | '}'
-  | '['
-  | ']'
-  | ','
-  | ';'
-  | ':'
-  | '->'
-  | '=>'
-  | '::'
-  | '_'
-  | '.'
-  | '@'
-  | '#';
+  '(' | ')' | '{' | '}' | '[' | ']' | ',' | ';' | ':' | '->' | '=>' | '::' | '_' | '.' | '@' | '#';
 
 export type Symbol = UnaryOp | BinaryOp | AssignmentOp | Punctuation;
 

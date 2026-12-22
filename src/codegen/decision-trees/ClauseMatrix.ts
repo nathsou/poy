@@ -503,10 +503,12 @@ export class ClauseMatrix {
       last(tests).ctor = '_';
     }
 
-    return Ok(DecisionTree.Switch({
-      occurrence: occurrences[0],
-      tests,
-    }));
+    return Ok(
+      DecisionTree.Switch({
+        occurrence: occurrences[0],
+        tests,
+      }),
+    );
   }
 }
 

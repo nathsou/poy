@@ -78,7 +78,9 @@ export class TypeEnv {
     const unifiable = Type.unify(normalizedS, normalizedT, this.generics);
 
     if (!unifiable) {
-      this.panic(message ?? `Cannot unify '${Type.show(normalizedS)}' with '${Type.show(normalizedT)}'`);
+      this.panic(
+        message ?? `Cannot unify '${Type.show(normalizedS)}' with '${Type.show(normalizedT)}'`,
+      );
     }
   }
 
@@ -325,7 +327,7 @@ export class TypeEnv {
             members: membersSet,
             scope: mod.env.variables,
           });
-          
+
           this.modules.imports.push({
             module: mod.name,
             members: membersSet,
@@ -379,7 +381,9 @@ export class TypeEnv {
                         local: false,
                       });
                     } else {
-                      this.panic(`Cannot import private module '${name}' from module '${module.name}'`);
+                      this.panic(
+                        `Cannot import private module '${name}' from module '${module.name}'`,
+                      );
                     }
 
                     mod.env.enums.lookup(name).do(enumDecl => {
@@ -401,7 +405,9 @@ export class TypeEnv {
                         }
 
                         if (somePrivateRules) {
-                          this.panic(`Cannot import private type '${name}' from module '${module}'`);
+                          this.panic(
+                            `Cannot import private type '${name}' from module '${module}'`,
+                          );
                         }
 
                         const import_ = this.types.imports.find(imp => imp.mod === mod);
@@ -442,7 +448,9 @@ export class TypeEnv {
                                 TRS.declare(this.types, name, arity);
                               },
                               None: () => {
-                                this.panic(`Cannot import unknown member '${name}' from module '${module}'`);
+                                this.panic(
+                                  `Cannot import unknown member '${name}' from module '${module}'`,
+                                );
                               },
                             });
                           },
@@ -478,7 +486,7 @@ export class TypeEnv {
           });
         };
 
-        const extensionFunEnvs = new Map<string, { env: TypeEnv, subjectTy: Type, id: number }>();
+        const extensionFunEnvs = new Map<string, { env: TypeEnv; subjectTy: Type; id: number }>();
 
         // declare all extensions to support recursive (and mutually-recursive) calls
         for (const decl of decls) {
@@ -597,7 +605,10 @@ export class TypeEnv {
               enumEnv.variables.declare(variant.name, {
                 pub: true,
                 mut: false,
-                ty: Type.Function(args.map(arg => this.normalize(arg)), variantTy),
+                ty: Type.Function(
+                  args.map(arg => this.normalize(arg)),
+                  variantTy,
+                ),
               });
             },
             Struct: () => todo('Enum struct variants'),
@@ -749,7 +760,9 @@ export class TypeEnv {
     typeParams: Type[],
   ): Type[] {
     if (typeParams.length > 0 && generics == null) {
-      this.panic(`${kind} '${name}' expects no type parameters, but ${typeParams.length} were given.`);
+      this.panic(
+        `${kind} '${name}' expects no type parameters, but ${typeParams.length} were given.`,
+      );
     }
 
     if (generics != null && typeParams.length > 0 && typeParams.length !== generics.length) {
@@ -804,12 +817,8 @@ export class TypeEnv {
         const [arg, ret] = UNARY_OP_TYPE[op];
         const retTy = this.freshType();
 
-        const funTy = Type.instantiate(
-          Type.Function([arg], ret),
-          this.letLevel,
-          this.generics,
-        ).ty;
-        
+        const funTy = Type.instantiate(Type.Function([arg], ret), this.letLevel, this.generics).ty;
+
         this.unify(funTy, Type.Function([exprTy], retTy));
 
         return retTy;
@@ -954,7 +963,9 @@ export class TypeEnv {
 
         const extraFields = setDifference(actualFields, expectedFields);
         if (extraFields.size > 0) {
-          this.panic(`Extra field(s) in '${name}' struct expression: ${[...extraFields].join(', ')}`);
+          this.panic(
+            `Extra field(s) in '${name}' struct expression: ${[...extraFields].join(', ')}`,
+          );
         }
 
         const structParamsScope = this.generics.child();

@@ -98,7 +98,7 @@ export const lex = (source: string, moduleName: string): Token[] => {
           next();
           next();
           let depth = 1;
-          let start = index;
+          const start = index;
 
           while (!isAtEnd()) {
             const c = peek();

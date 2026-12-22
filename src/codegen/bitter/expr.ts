@@ -33,34 +33,38 @@ export function bitterExprOf(sweet: SweetExpr, env: TypeEnv): BitterExpr {
       if (op === '?') {
         const resultEnumDecl = env.enums.lookup('Result').unwrap('Result enum not found');
 
-        return aux(SweetExpr.Match({
-          subject: expr,
-          cases: [
-            {
-              pattern: Pattern.Variant({
-                enumName: 'Result',
-                variantName: 'ok',
-                args: [Pattern.Variable('value')],
-                resolvedEnum: resultEnumDecl,
-              }),
-              body: SweetExpr.Variable({ name: 'value', typeParams: [], ty }),
-            },
-            {
-              pattern: Pattern.Variable('err'),
-              body: SweetExpr.Block({
-                stmts: [
-                  SweetStmt.Return(SweetExpr.Variable({
-                    name: 'err',
-                    typeParams: [],
-                    ty: Type.DontCare,
-                  })),
-                ],
-                ty: Type.DontCare,
-              }),
-            },
-          ],
-          ty,
-        }));
+        return aux(
+          SweetExpr.Match({
+            subject: expr,
+            cases: [
+              {
+                pattern: Pattern.Variant({
+                  enumName: 'Result',
+                  variantName: 'ok',
+                  args: [Pattern.Variable('value')],
+                  resolvedEnum: resultEnumDecl,
+                }),
+                body: SweetExpr.Variable({ name: 'value', typeParams: [], ty }),
+              },
+              {
+                pattern: Pattern.Variable('err'),
+                body: SweetExpr.Block({
+                  stmts: [
+                    SweetStmt.Return(
+                      SweetExpr.Variable({
+                        name: 'err',
+                        typeParams: [],
+                        ty: Type.DontCare,
+                      }),
+                    ),
+                  ],
+                  ty: Type.DontCare,
+                }),
+              },
+            ],
+            ty,
+          }),
+        );
       } else {
         return BitterExpr.Unary({ op, expr: aux(expr), ty });
       }
@@ -178,9 +182,7 @@ export function bitterExprOf(sweet: SweetExpr, env: TypeEnv): BitterExpr {
         });
 
         return BitterExpr.Block({
-          stmts: [
-            BitterStmt.Assign(lhs, '=', aux(val)),
-          ],
+          stmts: [BitterStmt.Assign(lhs, '=', aux(val))],
           ret: BitterExpr.Literal(Literal.Unit, Type.Unit),
           ty: Type.Unit,
         });
@@ -314,7 +316,7 @@ export function bitterExprOf(sweet: SweetExpr, env: TypeEnv): BitterExpr {
               }),
             );
           }
-    
+
           return aux(DecisionTree.toExpr(subject, dt, cases, sweet.ty!));
         },
         Error: err => env.panic(err),

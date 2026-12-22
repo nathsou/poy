@@ -28,10 +28,21 @@ export const bitterStmtOf = (sweet: SweetStmt, env: TypeEnv): BitterStmt[] => {
       return decls;
     },
     Expr: ({ expr }) => [BitterStmt.Expr(bitterExprOf(expr, env))],
-    Assign: ({ lhs, op, rhs }) => [BitterStmt.Assign(bitterExprOf(lhs, env), op, bitterExprOf(rhs, env))],
-    While: ({ cond, body }) => [BitterStmt.While(bitterExprOf(cond, env), body.flatMap(expr => bitterStmtOf(expr, env)))],
+    Assign: ({ lhs, op, rhs }) => [
+      BitterStmt.Assign(bitterExprOf(lhs, env), op, bitterExprOf(rhs, env)),
+    ],
+    While: ({ cond, body }) => [
+      BitterStmt.While(
+        bitterExprOf(cond, env),
+        body.flatMap(expr => bitterStmtOf(expr, env)),
+      ),
+    ],
     For: ({ name, iterator, body }) => [
-      BitterStmt.For(name, bitterExprOf(iterator.ref, env), body.flatMap(expr => bitterStmtOf(expr, env))),
+      BitterStmt.For(
+        name,
+        bitterExprOf(iterator.ref, env),
+        body.flatMap(expr => bitterStmtOf(expr, env)),
+      ),
     ],
     Return: ({ expr }) => [BitterStmt.Return(bitterExprOf(expr, env))],
     Yield: ({ expr }) => [BitterStmt.Yield(bitterExprOf(expr, env))],

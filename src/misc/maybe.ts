@@ -4,7 +4,7 @@ type M<T> = { type: 'some'; data: T } | { type: 'none' };
 
 export class Maybe<T> {
   private raw: M<T>;
-  public static readonly None = new Maybe<any>({ type: 'none' });
+  public static readonly None = new Maybe<never>({ type: 'none' });
 
   private constructor(value: M<T>) {
     this.raw = value;
@@ -45,7 +45,7 @@ export class Maybe<T> {
       return f(this.raw.data);
     }
 
-    return typeof defaultValue === 'function' ? (defaultValue as Function)() : defaultValue;
+    return typeof defaultValue === 'function' ? (defaultValue as () => U)() : defaultValue;
   }
 
   flatMap<U>(f: (val: T) => Maybe<U>): Maybe<U> {

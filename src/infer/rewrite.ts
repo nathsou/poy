@@ -38,8 +38,12 @@ export const TRS = {
   },
   declare: ({ symbols }: TRS, name: string, arity: number): void => {
     symbols.lookup(name).match({
-      Some: () => { panic(`Type '${name}' has already been declared`); },
-      None: () => { symbols.declare(name, arity); },
+      Some: () => {
+        panic(`Type '${name}' has already been declared`);
+      },
+      None: () => {
+        symbols.declare(name, arity);
+      },
     });
   },
   lookup: (trs: TRS, name: string): Maybe<Rule[]> => {
@@ -210,7 +214,9 @@ export function normalize(env: TypeEnv, ty: Type, counter: StepCounter = { steps
     env.types.symbols.lookup(ty.name).match({
       Some: arity => {
         if (arity !== ty.args.length) {
-          panic(`Incorrect number of arguments for type '${ty.name}', expected ${arity}, got ${ty.args.length}`);
+          panic(
+            `Incorrect number of arguments for type '${ty.name}', expected ${arity}, got ${ty.args.length}`,
+          );
         }
       },
       None: () => {

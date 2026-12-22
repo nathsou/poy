@@ -248,7 +248,8 @@ export function jsExprOf(bitter: BitterExpr, scope: JSScope): JSExpr {
       blockScope.add(JSStmt.Throw({ message }));
       return JSExpr.Literal({ literal: Literal.Unit });
     },
-    ArrayAccess: ({ lhs, index }) => JSExpr.ArrayAccess({ lhs: jsExprOf(lhs, scope), index: jsExprOf(index, scope) }),
+    ArrayAccess: ({ lhs, index }) =>
+      JSExpr.ArrayAccess({ lhs: jsExprOf(lhs, scope), index: jsExprOf(index, scope) }),
   });
 }
 

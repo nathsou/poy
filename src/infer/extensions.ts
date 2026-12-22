@@ -49,7 +49,10 @@ export class ExtensionScope {
     const exts = this.extensions.get(member);
 
     if (exts) {
-      this.extensions.set(member, exts.filter(ext => ext.id !== id));
+      this.extensions.set(
+        member,
+        exts.filter(ext => ext.id !== id),
+      );
     }
   }
 

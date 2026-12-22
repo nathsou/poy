@@ -65,7 +65,7 @@ export class Resolver {
             resolvedPath: this.fs.join(stdPath, 'Builtin.poy'),
             members: [],
             module: 'Builtin',
-          })
+          }),
         );
       }
 

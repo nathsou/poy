@@ -1,6 +1,6 @@
 import { DataType } from 'itsamatch';
 
-export type Impl<T> = Record<string, any> & T;
+export type Impl<T> = Record<string, unknown> & T;
 
 export type Eq<T> = { eq: (a: T, b: T) => boolean };
 
@@ -13,5 +13,5 @@ export type Rewrite<T, Into = T> = {
 };
 
 export type Constructors<DT extends DataType<Record<string, { variant: string }>>> = {
-  [K in DT['variant']]: ((...args: any[]) => DT) | DT;
+  [K in DT['variant']]: ((...args: never[]) => DT) | DT;
 };

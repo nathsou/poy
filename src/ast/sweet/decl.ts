@@ -54,7 +54,7 @@ export type Signature = DataType<{
     isMutExtension: boolean;
   };
   Module: { name: string; signatures: Signature[] };
-  Type: { name: string, params: string[] };
+  Type: { name: string; params: string[] };
 }>;
 
 export const Signature = constructors<Signature>().get('Variable', 'Module', 'Type') satisfies Impl<

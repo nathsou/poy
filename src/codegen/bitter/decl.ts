@@ -11,7 +11,10 @@ import assert from 'assert';
 import { Pattern } from '../../ast/sweet/pattern';
 import { TypeEnv } from '../../infer/infer';
 
-export const bitterModuleOf = (sweet: ModuleDecl, env: TypeEnv): VariantOf<BitterDecl, 'Module'> => {
+export const bitterModuleOf = (
+  sweet: ModuleDecl,
+  env: TypeEnv,
+): VariantOf<BitterDecl, 'Module'> => {
   return BitterDecl.Module({
     pub: sweet.pub,
     name: sweet.name,
